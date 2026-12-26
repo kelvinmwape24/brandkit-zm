@@ -1,12 +1,7 @@
-# Python
 __pycache__/
 *.pyc
 .venv/
 venv/
-
-# Outputs (keep exports light or regenerate)
-exports/temp/
-
-# OS
 .DS_Store
 Thumbs.db
+exports/temp/
