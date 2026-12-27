@@ -1,9 +1,10 @@
 """
-BrandKit ZM — Bulk Social Media Post Generator (Logo + Template Aware)
+BrandKit ZM — Kelvin Mwape Portfolio Social Generator
+Uses real photos from assets/photos/ and real contact details.
 """
 import os
 import pandas as pd
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 BASE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CSV_PATH = os.path.join(BASE, "automation", "data", "products.csv")
@@ -36,7 +37,21 @@ def text_center(draw, y, text, font, fill, width):
     bbox = draw.textbbox((0, 0), text, font=font)
     tw = bbox[2] - bbox[0]
     draw.text(((width - tw) / 2, y), text, font=font, fill=fill)
-    return y + (bbox[3] - bbox[1]) + 24
+    return y + (bbox[3] - bbox[1]) + 20
+
+def add_photo(img, photo_path, box, radius=40):
+    if not photo_path or not os.path.exists(photo_path):
+        return
+    x1, y1, x2, y2 = box
+    w, h = x2 - x1, y2 - y1
+    try:
+        photo = Image.open(photo_path).convert("RGB")
+        photo = ImageOps.fit(photo, (w, h), method=Image.LANCZOS)
+        mask = Image.new("L", (w, h), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, w, h], radius=radius, fill=255)
+        img.paste(photo, (x1, y1), mask)
+    except Exception as e:
+        print(f"Photo skip ({photo_path}): {e}")
 
 def make_post(row, width, height, template_path=None):
     if template_path and os.path.exists(template_path):
@@ -47,45 +62,49 @@ def make_post(row, width, height, template_path=None):
         bg = hex_to_rgb(row.get("colour_hex", "#1E3A8A"))
         img = Image.new("RGB", (width, height), bg)
 
-    # Paste logo into header band
-    if os.path.exists(LOGO_PATH):
-        logo = Image.open(LOGO_PATH).convert("RGBA")
-        lw = int(width * 0.42)
-        lh = int(logo.height * (lw / logo.width))
-        logo = logo.resize((lw, lh), Image.LANCZOS)
-        # Make header band match logo background slightly or blend nicely
-        img.paste(logo, (int(width * 0.29), int(height * 0.025)), logo)
-
-    draw = ImageDraw.Draw(img)
     s = width / 1080
 
+    # Photo frame (upper-center / right)
+    photo_path = os.path.join(BASE, str(row.get("photo_path", ""))) if row.get("photo_path") else None
+    if height > width:
+        # Story: larger photo top
+        box = (int(width * 0.12), int(height * 0.22), int(width * 0.88), int(height * 0.52))
+    else:
+        # Square: photo bottom-center
+        box = (int(width * 0.20), int(height * 0.60), int(width * 0.80), int(height * 0.78))
+    add_photo(img, photo_path, box, radius=int(36 * s))
+
+    draw = ImageDraw.Draw(img)
     f_tag = load_font(int(26 * s))
-    f_prod = load_font(int(78 * s))
-    f_price = load_font(int(104 * s))
-    f_small = load_font(int(30 * s))
+    f_prod = load_font(int(72 * s))
+    f_price = load_font(int(88 * s))
+    f_small = load_font(int(28 * s))
+    f_footer = load_font(int(24 * s))
 
-    # Tagline just under header
-    text_center(draw, int(height * 0.185), str(row.get("tagline", "")).upper(), f_tag, (245, 158, 11), width)
+    # Tagline under header
+    text_center(draw, int(height * 0.185), str(row.get("brand_tagline", "")).upper(), f_tag, (245, 158, 11), width)
 
-    # Product
-    text_center(draw, int(height * 0.30), str(row["product"]), f_prod, (255, 255, 255), width)
+    # Product title
+    text_center(draw, int(height * 0.27), str(row["product"]), f_prod, (255, 255, 255), width)
 
     # Price pill
     price_text = str(row["price"])
     if not price_text.upper().startswith("K"):
         price_text = "K" + price_text
-    pw = int(width * 0.54)
-    ph = int(height * 0.13)
+    pw = int(width * 0.44)
+    ph = int(height * 0.11)
     px = (width - pw) // 2
-    py = int(height * 0.48)
-    draw.rounded_rectangle([px, py, px + pw, py + ph], radius=int(34 * s), fill=(255, 255, 255))
+    py = int(height * 0.39)
+    draw.rounded_rectangle([px, py, px + pw, py + ph], radius=int(28 * s), fill=(255, 255, 255))
     bbox = draw.textbbox((0, 0), price_text, font=f_price)
     tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
     draw.text(((width - tw) / 2, py + (ph - th) / 2 - bbox[1]), price_text, font=f_price, fill=hex_to_rgb(row.get("colour_hex", "#1E3A8A")))
 
-    # CTA
-    text_center(draw, int(height * 0.69), f"Call / WhatsApp: {row.get('phone', '')}", f_small, (255, 255, 255), width)
-    text_center(draw, height - int(64 * s), "BrandKit ZM • Proudly Zambian", load_font(int(24 * s)), (220, 225, 235), width)
+    # Footer with real phone + email
+    footer_y = height - int(140 * s)
+    text_center(draw, footer_y, f"Tel / WhatsApp: {row.get('phone', '')}", f_small, (255, 255, 255), width)
+    text_center(draw, footer_y + int(40 * s), f"Email: {row.get('email', '')}", f_footer, (220, 225, 235), width)
+    text_center(draw, height - int(46 * s), "Kelvin Mwape • Kabwe, Zambia", f_footer, (245, 158, 11), width)
 
     return img
 
@@ -97,11 +116,10 @@ def main():
     }
     count = 0
     for idx, row in df.iterrows():
-        safe_biz = str(row["business_name"]).replace(" ", "_")
-        safe_prod = str(row["product"]).replace(" ", "_").replace("/", "-")
+        safe_prod = str(row["product"]).replace(" ", "_").replace("/", "-").replace("•", "")
         for w, h, label in [(1080, 1080, "square"), (1080, 1920, "story")]:
             img = make_post(row, w, h, templates[label])
-            out = os.path.join(OUT_DIR, f"{idx+1:02d}_{safe_biz}_{safe_prod}_{label}.png")
+            out = os.path.join(OUT_DIR, f"{idx+1:02d}_KelvinMwape_{safe_prod}_{label}.png")
             img.save(out, "PNG")
             count += 1
             print(f"Saved: {out}")

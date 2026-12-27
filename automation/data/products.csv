@@ -1,6 +1,5 @@
-business_name,tagline,product,price,phone,colour_hex,logo_path
-ABC Hardware,Building Zambia together,Cement 50kg,K95,+260970000001,#1E3A8A,
-ABC Hardware,Building Zambia together,Roofing Nails 1kg,K45,+260970000001,#1E3A8A,
-ABC Hardware,Building Zambia together,Paint 20L,K850,+260970000001,#1E3A8A,
-ABC Hardware,Building Zambia together,Wheelbarrow Heavy Duty,K320,+260970000001,#1E3A8A,
-ABC Hardware,Building Zambia together,Padlock 50mm,K65,+260970000001,#1E3A8A,
+business_name,brand_tagline,product,price,phone,email,colour_hex,photo_path
+Kelvin Mwape,BrandKit ZM • Graphic Design & Software,Kelvin Mwape — Portfolio Post,K0,0772 662 225,mwapekelvin18@gmail.com,#1E3A8A,assets/photos/kelvin_portrait.jpg
+Kelvin Mwape,Graphic Design • Brand Systems • Automation,Brand Identity & Social Templates,K2500,0772 662 225,mwapekelvin18@gmail.com,#1E3A8A,assets/photos/kelvin_standing.jpg
+Kelvin Mwape,Institutional Design • Signage • ID Cards,Civic & Public Service Design,K8500,0772 662 225,mwapekelvin18@gmail.com,#0F172A,assets/photos/kelvin_signage.jpg
+Kelvin Mwape,Software • FinTech • AI • Design,KMStock POS & BrandKit Bundle,K6000,0772 662 225,mwapekelvin18@gmail.com,#1E3A8A,assets/photos/kelvin_group.jpg
