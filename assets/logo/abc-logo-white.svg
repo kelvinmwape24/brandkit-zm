@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" width="600" height="180">
+  <rect width="600" height="180" fill="#FFFFFF"/>
+  <!-- Geometric A / House Mark -->
+  <polygon points="90,140 140,40 190,140" fill="#F59E0B"/>
+  <polygon points="115,140 140,88 165,140" fill="#FFFFFF"/>
+  <rect x="132" y="112" width="16" height="28" fill="#F59E0B"/>
+  <!-- Wordmark -->
+  <text x="215" y="95" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="52" fill="#1E3A8A">ABC HARDWARE</text>
+  <text x="217" y="128" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="22" fill="#F59E0B" letter-spacing="2">BUILDING ZAMBIA TOGETHER</text>
+</svg>
