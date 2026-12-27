@@ -1,6 +1,6 @@
 """
 BrandKit ZM — Kelvin Mwape Print Collateral Generator
-Creates print-ready PDFs (Business Cards 85x55mm + 3mm bleed, A5 Flyer 148x210mm + bleed).
+Creates print-ready PDFs: Business Cards (85x55mm + 3mm bleed) and BrandKit ZM Flyer (A4).
 Run: python automation/scripts/generate_cards.py
 """
 import os
@@ -21,6 +21,7 @@ LIGHT = HexColor("#E2E8F0")
 def draw_business_card(c, x, y):
     W, H = 85 * mm, 55 * mm
     BLEED = 3 * mm
+
     # Bleed background
     c.setFillColor(NAVY)
     c.rect(x - BLEED, y - BLEED, W + 2*BLEED, H + 2*BLEED, fill=1, stroke=0)
@@ -36,14 +37,14 @@ def draw_business_card(c, x, y):
     # Name & Title
     c.setFillColor(WHITE)
     c.setFont("Helvetica-Bold", 13)
-    c.drawString(x + 6*mm, y + H - 11*mm, "KELVIN MWAPE")
+    c.drawString(x + 6*mm, y + H - 10.5*mm, "KELVIN MWAPE")
     c.setFont("Helvetica", 7.5)
     c.setFillColor(AMBER)
-    c.drawString(x + 6*mm, y + H - 15.5*mm, "GRAPHIC DESIGNER | SOFTWARE & AUTOMATION")
+    c.drawString(x + 6*mm, y + H - 15*mm, "GRAPHIC DESIGNER | SOFTWARE & AUTOMATION")
 
     # Contact details
     c.setFillColor(WHITE)
-    c.setFont("Helvetica-Bold", 8)
+    c.setFont("Helvetica-Bold", 8.5)
     c.drawString(x + 6*mm, y + 24*mm, "BrandKit ZM • CivicDesign ZM")
     c.setFont("Helvetica", 7.5)
     c.setFillColor(LIGHT)
@@ -52,32 +53,30 @@ def draw_business_card(c, x, y):
     c.drawString(x + 6*mm, y + 8*mm, "Kabwe, Central Province, Zambia")
     c.drawString(x + 6*mm, y + 3.5*mm, "kelvinmwape24.github.io")
 
-    # Amber accent corner bar
+    # Amber corner bar
     c.setFillColor(AMBER)
     c.rect(x + W - 5*mm, y - BLEED, 5*mm, H + 2*BLEED, fill=1, stroke=0)
 
-def draw_a5_flyer(c):
-    W, H = 210 * mm, 297 * mm  # A4 page holding A5 flyer centered (or scale)
-    # Full A4 poster layout
+def draw_flyer(c):
+    W, H = 210 * mm, 297 * mm
     c.setFillColor(NAVY)
     c.rect(0, 0, W, H, fill=1, stroke=0)
 
-    # Dark header
     c.setFillColor(DEEP)
-    c.rect(0, H - 55*mm, W, 55*mm, fill=1, stroke=0)
+    c.rect(0, H - 58*mm, W, 58*mm, fill=1, stroke=0)
     c.setFillColor(AMBER)
-    c.rect(0, H - 58*mm, W, 3*mm, fill=1, stroke=0)
+    c.rect(0, H - 61*mm, W, 3*mm, fill=1, stroke=0)
 
     c.setFillColor(WHITE)
-    c.setFont("Helvetica-Bold", 24)
-    c.drawCentredString(W/2, H - 28*mm, "BRANDKIT ZM")
+    c.setFont("Helvetica-Bold", 26)
+    c.drawCentredString(W/2, H - 30*mm, "BRANDKIT ZM")
     c.setFont("Helvetica", 11)
     c.setFillColor(AMBER)
-    c.drawCentredString(W/2, H - 38*mm, "GRAPHIC DESIGN • BRAND SYSTEMS • AUTOMATION")
+    c.drawCentredString(W/2, H - 40*mm, "GRAPHIC DESIGN • BRAND SYSTEMS • AUTOMATION")
 
     c.setFillColor(WHITE)
     c.setFont("Helvetica-Bold", 18)
-    c.drawCentredString(W/2, H - 78*mm, "Professional Brand Kits for Zambian SMEs")
+    c.drawCentredString(W/2, H - 82*mm, "Professional Brand Kits for Zambian SMEs")
 
     c.setFont("Helvetica", 12)
     c.setFillColor(LIGHT)
@@ -88,52 +87,49 @@ def draw_a5_flyer(c):
         "• ID card bulk generator & institutional signage",
         "• Bundled with software (KMStock POS, Queue Systems)",
     ]
-    yy = H - 98*mm
+    yy = H - 102*mm
     for line in lines:
         c.drawString(25*mm, yy, line)
-        yy -= 10*mm
+        yy -= 10.5*mm
 
-    # Pricing tiers box
+    # Pricing box
     c.setFillColor(DEEP)
-    c.roundRect(20*mm, 95*mm, W - 40*mm, 60*mm, 6*mm, fill=1, stroke=0)
+    c.roundRect(20*mm, 92*mm, W - 40*mm, 66*mm, 6*mm, fill=1, stroke=0)
     c.setFillColor(AMBER)
-    c.setFont("Helvetica-Bold", 13)
-    c.drawCentredString(W/2, 145*mm, "PACKAGES")
+    c.setFont("Helvetica-Bold", 14)
+    c.drawCentredString(W/2, 146*mm, "PACKAGES")
     c.setFillColor(WHITE)
-    c.setFont("Helvetica", 11)
-    c.drawString(30*mm, 133*mm, "Starter Brand Kit: K2,500")
+    c.setFont("Helvetica", 11.5)
+    c.drawString(30*mm, 134*mm, "Starter Brand Kit: K2,500")
     c.drawString(30*mm, 123*mm, "Standard Brand Kit: K4,500")
-    c.drawString(30*mm, 113*mm, "Automated BrandKit: K6,000")
-    c.drawString(30*mm, 103*mm, "Institutional / CivicDesign: From K8,500")
+    c.drawString(30*mm, 112*mm, "Automated BrandKit: K6,000")
+    c.drawString(30*mm, 101*mm, "Institutional / CivicDesign: From K8,500")
 
-    # Contact footer
+    # Footer
     c.setFillColor(AMBER)
-    c.rect(0, 0, W, 42*mm, fill=1, stroke=0)
+    c.rect(0, 0, W, 44*mm, fill=1, stroke=0)
     c.setFillColor(DEEP)
-    c.setFont("Helvetica-Bold", 13)
-    c.drawCentredString(W/2, 27*mm, "KELVIN MWAPE")
-    c.setFont("Helvetica", 10)
-    c.drawCentredString(W/2, 19*mm, "Tel / WhatsApp: 0772 662 225  |  mwapekelvin18@gmail.com")
-    c.drawCentredString(W/2, 11*mm, "Kabwe, Zambia  |  kelvinmwape24.github.io")
+    c.setFont("Helvetica-Bold", 14)
+    c.drawCentredString(W/2, 29*mm, "KELVIN MWAPE")
+    c.setFont("Helvetica", 10.5)
+    c.drawCentredString(W/2, 20*mm, "Tel / WhatsApp: 0772 662 225  |  mwapekelvin18@gmail.com")
+    c.drawCentredString(W/2, 12*mm, "Kabwe, Zambia  |  kelvinmwape24.github.io")
 
 def main():
-    # Business cards PDF
     cards_pdf = os.path.join(OUT_DIR, "kelvin_mwape_business_cards.pdf")
     c = canvas.Canvas(cards_pdf, pagesize=(210*mm, 297*mm))
-    # Place 6 business cards on one A4 sheet (2 cols x 3 rows)
     for i in range(6):
         col = i % 2
         row = i // 2
         x = 20*mm + col * (85*mm + 15*mm)
-        y = 210*mm - row * (55*mm + 20*mm)
+        y = 215*mm - row * (55*mm + 20*mm)
         draw_business_card(c, x, y)
     c.save()
     print(f"Saved: {cards_pdf}")
 
-    # A4/A5 flyer PDF
     flyer_pdf = os.path.join(OUT_DIR, "brandkit_zm_flyer.pdf")
     c2 = canvas.Canvas(flyer_pdf, pagesize=(210*mm, 297*mm))
-    draw_a5_flyer(c2)
+    draw_flyer(c2)
     c2.save()
     print(f"Saved: {flyer_pdf}")
 
