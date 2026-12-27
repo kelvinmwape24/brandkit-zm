@@ -93,12 +93,12 @@ def make_post(row, width, height, template_path=None):
     # Tagline
     tag_text = str(row.get("brand_tagline", "")).upper()
     f_tag_fit = fit_font(draw, tag_text, int(width * 0.88), int(24 * s), int(16 * s))
-    text_center(draw, int(height * 0.175), tag_text, f_tag_fit, (245, 158, 11), width)
+    text_center(draw, int(height * 0.195), tag_text, f_tag_fit, (245, 158, 11), width)
 
     # Product title (auto-shrink so it never clips)
     prod_text = str(row["product"])
     f_prod = fit_font(draw, prod_text, int(width * 0.86), int(66 * s), int(34 * s))
-    text_center(draw, int(height * 0.26), prod_text, f_prod, (255, 255, 255), width)
+    text_center(draw, int(height * 0.275), prod_text, f_prod, (255, 255, 255), width)
 
     # Price pill
     price_text = str(row["price"])
